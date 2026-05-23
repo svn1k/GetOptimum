@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>getOptimum Jump — Blockchain Data Accelerator Game</title>
+  <meta name="description"
+    content="Jump through blockchain nodes in getOptimum Jump — a Doodle Jump-style game featuring facts about the Optimum decentralized data acceleration protocol." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- MAIN MENU -->
+  <div id="menu-screen" class="screen active">
+    <!-- Full screen background blobs -->
+    <div class="blobs-container full-screen-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+    </div>
+
+    <div class="menu-content">
+      <div class="logo-circle">
+        <img src="logo-icon.png" alt="Optimum Logo Icon" class="menu-logo-icon">
+      </div>
+
+      <div class="brand-assets-title">
+        <h1 class="page-title">getOptimum JUMP</h1>
+      </div>
+
+      <div class="menu-stats">
+        <div class="stat-card">
+          <span class="stat-icon">📡</span>
+          <span class="stat-label">RLNC Powered</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⚡</span>
+          <span class="stat-label">Ultra-Fast Data</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🔗</span>
+          <span class="stat-label">Web3 Native</span>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-play" class="btn-primary" onclick="startGame()">
+          <span class="btn-icon">▶</span>
+          PLAY NOW
+        </button>
+        <button id="btn-how" class="btn-secondary" onclick="showHowToPlay()">
+          HOW TO PLAY
+        </button>
+      </div>
+
+      <div class="best-score-display">
+        <span class="best-label">BEST SCORE</span>
+        <span id="menu-best-score" class="best-value">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div id="howtoplay-screen" class="screen">
+    <div class="blobs-container">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div class="grid-overlay"></div>
+    <div class="howto-content glass-card">
+      <h2>HOW TO PLAY</h2>
+      <div class="howto-list">
+        <div class="howto-item">
+          <span class="howto-key">← →</span>
+          <span>Move left / right</span>
+        </div>
+        <div class="howto-item">
+          <span class="howto-key">AUTO</span>
+          <span>Jump automatically on platforms</span>
+        </div>
+        <div class="howto-item">
+          <span class="howto-icon">✉</span>
+          <span>Collect data packets — facts & quiz questions</span>
+        </div>
+        <div class="howto-item">
+          <span class="howto-icon">❓</span>
+          <span>Answer correctly to continue — wrong = you fall!</span>
+        </div>
+        <div class="howto-item">
+          <span class="howto-icon">⚠</span>
+          <span>Don't fall below the screen — game over!</span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="showMenu()">BACK</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div class="game-wrapper">
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="score-label">HEIGHT</div>
+          <div id="score-display" class="score-value">0</div>
+        </div>
+        <div class="hud-center">
+          <div class="brand-small">
+            <img src="icon.png" alt=""
+              style="height: 14px; vertical-align: middle; margin-right: 4px; filter: invert(1);">
+            <span class="brand-optimum">optimum</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="score-label">BEST</div>
+          <div id="best-display" class="score-value">0</div>
+        </div>
+      </div>
+
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- LETTER/FACT POPUP -->
+      <div id="letter-popup" class="letter-popup hidden">
+        <div class="letter-overlay"></div>
+        <div class="letter-card glass-card">
+          <div class="letter-header">
+            <div class="letter-icon-big">✉</div>
+            <div class="letter-from">
+              <span class="letter-label">DATA PACKET FROM</span>
+              <span class="letter-sender"><span class="brand-get">get</span><span
+                  class="brand-optimum">Optimum</span></span>
+            </div>
+          </div>
+          <div class="letter-divider"></div>
+          <div class="letter-tag">DID YOU KNOW?</div>
+          <p id="letter-fact" class="letter-text"></p>
+          <button class="btn-primary btn-sm" onclick="closeLetter()">
+            <span class="btn-icon">▶</span>
+            CONTINUE
+          </button>
+        </div>
+      </div>
+
+      <!-- QUIZ POPUP -->
+      <div id="quiz-popup" class="quiz-popup hidden">
+        <div class="quiz-overlay"></div>
+        <div class="quiz-card glass-card">
+          <div class="quiz-header">⚡ OPTIMUM QUIZ</div>
+          <div class="letter-divider"></div>
+          <p id="quiz-question" class="quiz-question"></p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-result" class="quiz-result"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameover-screen" class="screen">
+    <div class="blobs-container">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="grid-overlay"></div>
+    <div class="gameover-content glass-card">
+      <div class="gameover-icon">💀</div>
+      <h2>GAME OVER</h2>
+      <div class="score-summary">
+        <div class="score-row">
+          <span>YOUR SCORE</span>
+          <span id="final-score" class="highlight-score">0</span>
+        </div>
+        <div class="score-row">
+          <span>BEST SCORE</span>
+          <span id="final-best" class="highlight-score gold">0</span>
+        </div>
+        <div class="score-row">
+          <span>PACKETS COLLECTED</span>
+          <span id="final-letters" class="highlight-score cyan">0</span>
+        </div>
+      </div>
+      <div class="gameover-buttons">
+        <button class="btn-primary" onclick="startGame()">
+          <span class="btn-icon">▶</span>
+          PLAY AGAIN
+        </button>
+        <button class="btn-secondary" onclick="showMenu()">MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+
+</html>
