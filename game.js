@@ -72,7 +72,7 @@ const QUESTIONS = [
 
 // Platform colors — monochrome / chrome
 const PLATFORM_COLORS = ['#ffffff', '#c0c0c0', '#909090'];
-const LETTER_EVERY_JUMPS = 12;
+const LETTER_EVERY_JUMPS = 8;
 
 let canvas, ctx;
 let W, H;
@@ -293,10 +293,12 @@ function initGame() {
 
   cameraY = 0;
 
-  // Generate initial platforms
+  // Generate initial platforms with consistent spacing
   platforms = [];
-  for (let i = 0; i < 18; i++) {
-    spawnPlatform(H - 160 - i * (H / 18));
+  const PLATFORM_GAP = 75;
+  const numInitialPlatforms = Math.ceil((H + 200) / PLATFORM_GAP);
+  for (let i = 0; i < numInitialPlatforms; i++) {
+    spawnPlatform(H - 80 - i * PLATFORM_GAP);
   }
 
   // Make the very first platform centered and safe
@@ -590,10 +592,11 @@ function update() {
   platforms = platforms.filter(p => p.y - cameraY < H + 100 && p.alpha > 0);
   letters = letters.filter(l => l.y - cameraY < H + 100);
 
-  // Spawn new platforms above
+  // Spawn new platforms above with consistent spacing
   let topPlatY = Math.min(...platforms.map(p => p.y));
+  const SPAWN_GAP = 75;
   while (topPlatY - cameraY > -200) {
-    topPlatY = topPlatY - 60 - Math.random() * 50;
+    topPlatY = topPlatY - SPAWN_GAP + (Math.random() * 20 - 10); // 75px ± 10px
     spawnPlatform(topPlatY);
   }
 
